@@ -21,19 +21,19 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Hypixel SkyBlock の RNG Meter 画面で、アイテムの "Odds: ... (0.0123%)" を
- * SHIFT キーで "(1/8,130)" のような分数表記に切り替える。
- * (NotEnoughUpdates の "RNG Meter > Fraction Display" と同じ挙動)
+ * On Hypixel SkyBlock RNG Meter screens, pressing SHIFT toggles an item's
+ * "Odds: ... (0.0123%)" line to a fraction such as "(1/8,130)" and back.
+ * Modeled on the "RNG Meter > Fraction Display" option in NotEnoughUpdates.
  */
 public class RngMeterFractionClient implements ClientModInitializer {
 
-	/** "0.0123%" や "1,234.5%" のようなパーセント表記 */
+	/** Matches percentages such as "0.0123%" or "1,234.5%". */
 	private static final Pattern PERCENT = Pattern.compile("(\\d[\\d,]*(?:\\.\\d+)?)%");
 
 	private static final NumberFormat INTEGER_FORMAT = NumberFormat.getIntegerInstance(Locale.US);
 	private static final DecimalFormat SMALL_FORMAT = new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.US));
 
-	/** true の間は分数表記で表示する (SHIFT を押すたびに切り替わる) */
+	/** Whether odds are shown as fractions; flipped on each SHIFT press. */
 	private static boolean showFractions = false;
 	private static boolean shiftWasDown = false;
 
@@ -55,7 +55,7 @@ public class RngMeterFractionClient implements ClientModInitializer {
 		}
 		if (oddsIndex < 0) return;
 
-		// SHIFT が押された瞬間だけ表示を切り替える
+		// Toggle only at the moment SHIFT goes down, not while it is held
 		boolean shiftDown = Minecraft.getInstance().hasShiftDown();
 		if (shiftDown && !shiftWasDown) {
 			showFractions = !showFractions;
@@ -78,8 +78,8 @@ public class RngMeterFractionClient implements ClientModInitializer {
 	}
 
 	/**
-	 * 行を色・装飾 (取り消し線など) ごとの断片に分解し、パーセントだけを 1/N に置き換えて組み直す。
-	 * 選択中アイテムの "(~~0.05%~~ 0.15%)" も取り消し線を保ったまま "(~~1/2,000~~ 1/667)" になる。
+	 * Splits the line into styled segments and rebuilds it with each percentage replaced by 1/N.
+	 * Styles are kept, so a selected item's "(~~0.05%~~ 0.15%)" becomes "(~~1/2,000~~ 1/667)".
 	 */
 	private static Component toFractionLine(Component line) {
 		MutableComponent result = Component.empty();
@@ -108,8 +108,8 @@ public class RngMeterFractionClient implements ClientModInitializer {
 	}
 
 	private static String formatDenominator(double n) {
-		// 1/1.5 のような小さい値は小数で、それ以外は整数に丸めてカンマ区切り
-		// (ツールチップは描画スレッドからのみ呼ばれるので Format の共有は問題ない)
+		// Keep decimals for small values such as 1/1.5; otherwise round and add thousands separators.
+		// Sharing the Format instances is safe: tooltips are only built on the render thread.
 		if (n < 10) {
 			return SMALL_FORMAT.format(n);
 		}
