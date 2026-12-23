@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "rngfraction",
+	"version": "${version}",
+	"name": "RNG Meter Fraction",
+	"description": "Hypixel SkyBlock: press SHIFT on an RNG Meter item to toggle its odds between percentage and fraction (1/N).",
+	"authors": [],
+	"license": "MIT",
+	"icon": "assets/rngfraction/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.rngfraction.RngMeterFractionClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
