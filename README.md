@@ -1,50 +1,50 @@
 # RNG Meter Fraction
 
-Hypixel SkyBlockのRNG Meterで、アイテムの確率表示をパーセントから分数（1/N）に切り替えるFabric用のクライアントmodです。
+A client-side Fabric mod for Hypixel SkyBlock that switches the odds shown on RNG Meter items between percentages and fractions (1/N).
 
 > [!NOTE]
-> ビルドと変換ロジックは確認済みですが、Hypixel上での動作はまだ確認していません。
+> The build and the conversion logic have been checked, but the mod has not been tested on Hypixel yet.
 
-## 使い方
+## Usage
 
-1. タイトルに「RNG Meter」を含む画面を開き、アイテムにカーソルを合わせます。
-2. Shiftキーを押すと、`Odds:` の行が分数表示になります。もう一度押すとパーセント表示に戻ります。
+1. Open a screen with "RNG Meter" in its title and hover over an item.
+2. Press Shift to show the `Odds:` line as a fraction. Press it again to go back to the percentage.
 
-| パーセント表示 | 分数表示 |
+| Percentage | Fraction |
 | --- | --- |
 | `(0.0123%)` | `(1/8,130)` |
 | `(0.0016%)` | `(1/62,500)` |
 | `(66.7%)` | `(1/1.5)` |
 
-- 選択中のアイテムに元の確率と上昇後の確率が並んでいる場合は、両方を変換します。色と取り消し線はそのまま残ります。
-- 分母は四捨五入した整数です。10未満の場合だけ、小数第2位まで表示します。
+- If the selected item shows both its base odds and its increased odds, both are converted. Colors and strikethrough are kept.
+- The denominator is rounded to the nearest whole number. Denominators below 10 show up to two decimal places.
 
-## 必要なもの
+## Requirements
 
 - Minecraft 26.2
-- Java 25以上
-- [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1以上
-- [Fabric API](https://modrinth.com/mod/fabric-api)（26.2用。ビルドには0.161.2+26.2を使用）
+- Java 25 or later
+- [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or later
+- [Fabric API](https://modrinth.com/mod/fabric-api) for 26.2 (built against 0.161.2+26.2)
 
-## 導入方法
+## Installation
 
-1. Minecraft 26.2用のFabric Loaderをインストールします。
-2. 下の手順でビルドしたjarとFabric APIを、`.minecraft/mods` フォルダーに入れます。
+1. Install Fabric Loader for Minecraft 26.2.
+2. Build the jar as described below, then put it and Fabric API in your `.minecraft/mods` folder.
 
-## ビルド
+## Building
 
-JDK 25が必要です。
+JDK 25 is required.
 
 ```powershell
 .\gradlew.bat build
 ```
 
-macOSとLinuxでは `./gradlew build` を実行します。jarは `build/libs/` に出力されます。
+On macOS and Linux, run `./gradlew build`. The jar is written to `build/libs/`.
 
-## クレジット
+## Credits
 
-[NotEnoughUpdates](https://github.com/Moulberry/NotEnoughUpdates)の「RNG Meter > Fraction Display」を参考に、新しいバージョン向けに書き直したものです。NotEnoughUpdatesおよびHypixelの公式プロジェクトではありません。
+Based on the idea of the "RNG Meter > Fraction Display" feature in [NotEnoughUpdates](https://github.com/Moulberry/NotEnoughUpdates), rewritten for newer Minecraft versions. This project is not affiliated with NotEnoughUpdates or Hypixel.
 
-## ライセンス
+## License
 
 [MIT License](LICENSE)
